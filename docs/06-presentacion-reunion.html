@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta-Catalog — Mapa de Mini-Apps y Plan Monorepo Next.js</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0B;
+      --surface: #141414;
+      --primary: #000000;
+      --secondary: #FFFFFF;
+      --accent: #00E5FF;
+      --accent-soft: rgba(0, 229, 255, 0.12);
+      --text-main: #FFFFFF;
+      --text-muted: #B5B5B5;
+      --border: #2A2A2A;
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --radius-input: 12px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-xxl: 32px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xxl);
+      gap: var(--space-lg);
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand-tag {
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .slide-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+      border-color: #444;
+    }
+
+    .pill-btn[aria-current="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Slide stage */
+    .stage {
+      position: relative;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 0.24s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3.6vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card.highlight {
+      border-color: rgba(0, 229, 255, 0.45);
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.06) 0%, var(--surface) 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1E1E1E;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.cyan {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clean-list strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Metrics strip */
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-lg) var(--space-xl);
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Tier bar */
+    .tier-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tier-step {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .tier-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tier-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Interactive comparison table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #101010;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    select.cmp-select, input.cmp-input {
+      background: var(--bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      width: 100%;
+    }
+
+    select.cmp-select:focus, input.cmp-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* Footer controls */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 11%;
+      transition: width 0.2s ease;
+    }
+
+    .counter {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      border-color: #4A4A4A;
+      background: #1C1C1C;
+    }
+
+    .btn:focus-visible, .pill-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #33ECFF;
+      border-color: #33ECFF;
+    }
+
+    @media (max-width: 960px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; padding: var(--space-lg); }
+      .grid-2, .grid-3, .grid-4, .tier-row { grid-template-columns: 1fr; }
+      .slide-pills { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Meta-Catalog · Yanbal Data Item</span>
+        <span class="brand-tag">Reunión Monorepo Next.js</span>
+      </div>
+      <nav class="slide-pills" id="slidePills" aria-label="Diapositivas"></nav>
+    </header>
+
+    <main class="stage">
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide active" data-title="1. Inicio">
+        <span class="eyebrow">Puesta en común · Arquitectura Super-App</span>
+        <h1>Unir nuestras dos apps en un único <span class="accent-text">Monorepo Next.js</span></h1>
+        <p class="lead">
+          Radiografía completa de lo que ya tengo construido en Meta-Catalog, dividido en un núcleo común y 6 mini-apps listas para comparar con tu versión y decidir con qué nos quedamos de cada lado.
+        </p>
+        <div class="grid-4">
+          <div class="stat-box">
+            <div class="stat-num">1 + 6</div>
+            <div class="stat-label">Shell común + Mini-Apps funcionales</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5 Planes</div>
+            <div class="stat-label">Free · Basic · Pro · Ultra · Admin</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3 Ámbitos</div>
+            <div class="stat-label">Personal · Mi Red · Todos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5 Esquemas</div>
+            <div class="stat-label">Base de datos modular en Supabase</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: MAPA GLOBAL -->
+      <section class="slide" data-title="2. Mapa Global">
+        <span class="eyebrow">Visión estilo WeChat</span>
+        <h2>Cómo se divide mi aplicación hoy</h2>
+        <div class="card highlight">
+          <div class="card-header">
+            <span class="card-title">Shell / Host Principal (Núcleo transversal)</span>
+            <span class="badge cyan">Común a todas las Mini-Apps</span>
+          </div>
+          <p class="lead" style="font-size:0.92rem;">
+            Login (Email + Google/Facebook/Apple) · Control de sesión · Permisos por plan y simulador de perfil en vivo · Selector de alcance (Personal / Mi Red / Todos) · Tema claro/oscuro · Importador/Exportador Excel y Google Sheets.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">1. Tienda y Carrito</span>
+              <span class="badge">Free+</span>
+            </div>
+            <p class="tier-desc">Catálogo comercial con ofertas, stock de fabricante y carritos propios o de red.</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">2. Listas y Alertas</span>
+              <span class="badge">Free / Basic+</span>
+            </div>
+            <p class="tier-desc">Favoritos, listas compartidas/clonables, bajadas de precio y avisos de stock.</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">3. Ventas</span>
+              <span class="badge">Pro+ / Ultra+</span>
+            </div>
+            <p class="tier-desc">Registro de ventas, métodos de pago, anulaciones contables y métricas por producto.</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">4. Inventario y Compras</span>
+              <span class="badge">Ultra+</span>
+            </div>
+            <p class="tier-desc">Entradas de mercancía con lotes y caducidades, stock por dueño y movimientos.</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">5. Red y Agenda CRM</span>
+              <span class="badge">Pro+ / Ultra+</span>
+            </div>
+            <p class="tier-desc">Árbol jerárquico de sponsors (13 rangos), clientes manuales, agenda y perfiles.</p>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">6. Admin y Scraping</span>
+              <span class="badge cyan">Admin</span>
+            </div>
+            <p class="tier-desc">Ficha cosmética, histórico de precios, galería drag &amp; drop, campañas y sincronizador.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: SHELL Y PERMISOS -->
+      <section class="slide" data-title="3. Shell y Planes">
+        <span class="eyebrow">Control de acceso</span>
+        <h2>5 planes progresivos y simulador en tiempo real</h2>
+        <div class="tier-row">
+          <div class="tier-card">
+            <span class="tier-step">Nivel 0</span>
+            <span class="tier-name">Free</span>
+            <span class="tier-desc">Tienda, carrito y lista de favoritos.</span>
+          </div>
+          <div class="tier-card">
+            <span class="tier-step">Nivel 1</span>
+            <span class="tier-name">Basic</span>
+            <span class="tier-desc">Suma listas propias, seguimiento de precios y aviso de stock.</span>
+          </div>
+          <div class="tier-card">
+            <span class="tier-step">Nivel 2</span>
+            <span class="tier-name">Pro</span>
+            <span class="tier-desc">Suma precios, consulta de ventas, estadísticas y agenda CRM.</span>
+          </div>
+          <div class="tier-card">
+            <span class="tier-step">Nivel 3</span>
+            <span class="tier-name">Ultra</span>
+            <span class="tier-desc">Suma registro de ventas, compras/lotes, movimientos y gestor de usuarios.</span>
+          </div>
+          <div class="tier-card" style="border-color: rgba(0,229,255,0.45);">
+            <span class="tier-step">Nivel 4</span>
+            <span class="tier-name">Admin</span>
+            <span class="tier-desc">Catálogo maestro, multimedia, campañas, categorías, perfiles y scraping.</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-title">Qué hace especial al núcleo actual</span>
+            <ul class="clean-list">
+              <li><strong>Simulador de perfil en 1 clic:</strong> el Admin cambia de plan en caliente y ve exactamente los menús y datos de ese nivel.</li>
+              <li><strong>Datos filtrados desde base de datos:</strong> al cambiar de plan, cambia también el esquema de vistas en Supabase (<code>fromTier</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-title">Patrón de alcance en toda la app</span>
+            <ul class="clean-list">
+              <li><strong>Personal:</strong> veo solo mis carritos, mi stock, mis listas o mis ventas.</li>
+              <li><strong>Mi Red (Grupal):</strong> veo y gestiono la operativa de todas las personas debajo de mi árbol de patrocinio.</li>
+              <li><strong>Todos:</strong> vista global para supervisión.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: CLIENTE (MINI-APPS 1 Y 2) -->
+      <section class="slide" data-title="4. Cliente y Listas">
+        <span class="eyebrow">Experiencia de compra y seguimiento</span>
+        <h2>Mini-Apps 1 y 2: Tienda, Carrito, Listas y Alertas</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 1 · Tienda y Carrito</span>
+              <span class="badge cyan">/store · /cart</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Tarjetas con contexto personal:</strong> cada producto llega ya con si es favorito, si lo sigues en precio, si tienes alerta de stock y cuántos llevas en el carrito.</li>
+              <li><strong>Respuesta instantánea:</strong> botones optimistas con reversión automática si falla la red.</li>
+              <li><strong>Stock del fabricante:</strong> distingue disponible, stock bajo y agotado (cambiando el botón de compra por <em>"Avísame"</em>).</li>
+              <li><strong>Panel de carritos:</strong> tabla filtrable por usuario/red con cantidad, selección y <em>"guardar para más tarde"</em>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 2 · Listas y Alertas</span>
+              <span class="badge cyan">/users/lists · /tracking</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Listas personalizadas:</strong> públicas o privadas, con selector múltiple de productos y botón para <strong>clonar/copiar</strong> listas de otra persona a tu cuenta.</li>
+              <li><strong>Favoritos:</strong> lista rápida protegida de sistema.</li>
+              <li><strong>Tracking de precios:</strong> permite vigilar un producto por <strong>precio objetivo exacto</strong> o avisar en cuanto tenga <strong>cualquier descuento</strong>.</li>
+              <li><strong>Avisador de stock:</strong> control centralizado de suscripciones a productos agotados.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: OPERATIVA ERP (MINI-APPS 3 Y 4) -->
+      <section class="slide" data-title="5. Ventas y Stock">
+        <span class="eyebrow">Operativa diaria ERP</span>
+        <h2>Mini-Apps 3 y 4: Ventas, Inventario y Compras</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 3 · Ventas (Sales)</span>
+              <span class="badge cyan">/sales · /sales/inventory</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Documentos completos:</strong> vendedor, comprador, método de pago (efectivo, tarjeta, Bizum, transferencia, cambio), estado y descuentos por línea.</li>
+              <li><strong>Regla contable estricta:</strong> ninguna venta se borra; cancelar una línea o reembolsar una venta entera genera importes y unidades en negativo.</li>
+              <li><strong>Vista por producto:</strong> unidades vendidas, precio medio, ingresos totales y opción de añadir un producto a una venta ya abierta.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 4 · Inventario y Compras</span>
+              <span class="badge cyan">/inventory/*</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Compras / Inbound:</strong> albaranes con remitente, destinatario, fecha de recepción y líneas de producto.</li>
+              <li><strong>Trazabilidad cosmética:</strong> cada entrada guarda <strong>coste unitario, número de lote y fecha de caducidad</strong>.</li>
+              <li><strong>Anulación limpia:</strong> borrar una compra revierte automáticamente el stock con contra-asientos negativos.</li>
+              <li><strong>Auditoría de movimientos:</strong> historial por propietario con etiquetas de Entrada, Salida, Devolución y Ajuste.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: RED Y BACKOFFICE (MINI-APPS 5 Y 6) -->
+      <section class="slide" data-title="6. Red y Admin">
+        <span class="eyebrow">Red comercial y catálogo maestro</span>
+        <h2>Mini-Apps 5 y 6: Red/CRM y Backoffice con Scraping</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 5 · Red, Usuarios y Agenda</span>
+              <span class="badge cyan">/users · /users/agenda</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Usuarios reales + clientes manuales:</strong> permite gestionar clientas sin obligarlas a registrarse en la web.</li>
+              <li><strong>Árbol de patrocinio interactivo:</strong> jerarquía visual de toda la red separando los <strong>13 rangos comerciales</strong> del perfil de permisos.</li>
+              <li><strong>Agenda CRM:</strong> alias, etiquetas, intereses comerciales e historial de seguimientos y último contacto.</li>
+              <li><strong>Gestor de perfiles:</strong> matriz editable de recursos y acciones.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mini-App 6 · Catálogo Cosmético y Scrap</span>
+              <span class="badge cyan">/products · /scraps</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Ficha cosmética real:</strong> pirámide olfativa (salida/corazón/fondo), tipo de piel, formato, tamaño, INCI, PAO y sellos éticos.</li>
+              <li><strong>Precios, Media y Campañas:</strong> histórico de ofertas, galería ordenable arrastrando y detección automática de campaña vigente.</li>
+              <li><strong>Sincronizador de Scraping en 2 pasos:</strong> previsualiza cambios remotos separados en <strong>Crear, Actualizar y Archivar</strong> antes de aplicarlos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: DATOS Y HUECOS CONOCIDOS -->
+      <section class="slide" data-title="7. Datos y Huecos">
+        <span class="eyebrow">Transparencia técnica y funcional</span>
+        <h2>Qué está sólido y qué huecos tengo detectados</h2>
+        <div class="grid-2">
+          <div class="card highlight">
+            <span class="card-title">Base muy sólida para reutilizar</span>
+            <ul class="clean-list">
+              <li><strong>Modelo de datos en Supabase:</strong> separado limpiamente en 5 esquemas (<code>catalog</code>, <code>inventory</code>, <code>sales</code>, <code>users</code>, <code>scrap</code>) + vistas por plan.</li>
+              <li><strong>Lógica contable y de lotes:</strong> entradas, salidas, costes y anulaciones sin pérdida de historial.</li>
+              <li><strong>Sincronización externa:</strong> flujo de scraping con revisión humana + carga desde Excel y Google Sheets.</li>
+              <li><strong>Red multinivel + CRM:</strong> patrocinadores, árbol visual, listas clonables y agenda de seguimiento.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-title">Huecos actuales (donde tu app puede sumar)</span>
+            <ul class="clean-list">
+              <li><strong>Checkout de Carrito a Venta:</strong> hoy el carrito y el registro de ventas no están conectados con un botón de cierre de pedido.</li>
+              <li><strong>Buscador y filtros en Tienda:</strong> el catálogo de cliente aún no filtra por categoría, aroma o tipo de piel.</li>
+              <li><strong>Dashboard de inicio:</strong> la portada (<code>/</code>) es estática, sin gráficas ni resumen del día.</li>
+              <li><strong>Permisos finos en botones internos:</strong> falta separar algunas rutas compartidas y ocultar acciones secundarias por rol.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: MATRIZ COMPARATIVA EN VIVO -->
+      <section class="slide" data-title="8. Comparativa en Vivo">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <span class="eyebrow">Ejercicio práctico para esta noche</span>
+            <h2>Matriz en vivo: Mi App vs. Tu App</h2>
+          </div>
+          <button class="btn btn-primary" type="button" id="exportBtn">Descargar acuerdos (.md)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%;">Mini-App / Bloque</th>
+                <th style="width:22%;">Estado en mi App</th>
+                <th style="width:22%;">Relación con la tuya</th>
+                <th style="width:34%;">Acuerdo / Con qué nos quedamos</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: SIGUIENTES PASOS MONOREPO -->
+      <section class="slide" data-title="9. Plan Monorepo">
+        <span class="eyebrow">Cierre de la reunión</span>
+        <h2>4 decisiones para arrancar el Monorepo Next.js</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-title">1. Estructura del repositorio único</span>
+            <p class="tier-desc">
+              Definir el <strong>Shell principal</strong> (login, navegación estilo WeChat, selector de mini-apps y sesión) y qué paquetes compartimos (UI siguiendo un solo diseño, tipos de dominio y cliente de datos).
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-title">2. Modelo de datos común</span>
+            <p class="tier-desc">
+              Cruzar tus tablas con mis 5 esquemas de Supabase para acordar un único modelo de Producto, Usuario/Red, Stock y Venta antes de picar pantallas.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-title">3. Lista cerrada de Mini-Apps Fase 1</span>
+            <p class="tier-desc">
+              Elegir con cuáles salimos primero (por ejemplo: Shell + Tienda/Carrito + Catálogo + Ventas) para ver resultados rápido sin bloquearnos.
+            </p>
+          </div>
+          <div class="card highlight">
+            <span class="card-title">4. Reparto sin pisarnos en Git</span>
+            <p class="tier-desc">
+              Cada uno es dueño de mini-apps concretas dentro del mismo monorepo, compartiendo contratos claros y revisando cambios por Pull Request.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="progress-wrap">
+        <span class="counter" id="slideCounter">1 / 9</span>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" id="prevBtn" title="Flecha izquierda">← Anterior</button>
+        <button class="btn btn-primary" type="button" id="nextBtn" title="Flecha derecha">Siguiente →</button>
+        <button class="btn" type="button" id="fsBtn" title="Tecla F">Pantalla completa</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pillsContainer = document.getElementById('slidePills');
+    const counterEl = document.getElementById('slideCounter');
+    const progressEl = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fsBtn = document.getElementById('fsBtn');
+
+    let currentIndex = 0;
+
+    // Build top pills
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill-btn';
+      btn.textContent = slide.dataset.title || `Slide ${idx + 1}`;
+      btn.addEventListener('click', () => goToSlide(idx));
+      pillsContainer.appendChild(btn);
+    });
+
+    function renderSlideState() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentIndex));
+      Array.from(pillsContainer.children).forEach((btn, idx) => {
+        btn.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+      });
+      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+      progressEl.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+    }
+
+    function goToSlide(index) {
+      const next = Math.max(0, Math.min(slides.length - 1, index));
+      if (next === currentIndex) return;
+      if (document.startViewTransition) {
+        document.startViewTransition(() => {
+          currentIndex = next;
+          renderSlideState();
+        });
+      } else {
+        currentIndex = next;
+        renderSlideState();
+      }
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        fsBtn.click();
+      } else if (e.key >= '1' && e.key <= '9') {
+        goToSlide(Number(e.key) - 1);
+      }
+    });
+
+    // Interactive comparison table persisted in localStorage
+    const STORAGE_KEY = 'metacatalog_meeting_comparison_v1';
+    const defaultRows = [
+      { id: 'shell', name: 'Shell / Login / Permisos (5 planes)', mine: 'Completo + simulador', relation: 'Coincide', notes: '' },
+      { id: 'store', name: '1. Tienda y Carrito', mine: 'Catálogo + carrito red (sin checkout)', relation: 'Coincide', notes: '' },
+      { id: 'lists', name: '2. Listas, Precios y Aviso Stock', mine: 'Favoritos, listas clonables, alertas', relation: 'Complementa (mío)', notes: '' },
+      { id: 'sales', name: '3. Ventas y Estadísticas', mine: 'Registro, pagos y anulación contable', relation: 'Coincide', notes: '' },
+      { id: 'inventory', name: '4. Inventario, Compras y Lotes', mine: 'Compras, lotes/caducidad y movimientos', relation: 'Complementa (mío)', notes: '' },
+      { id: 'users', name: '5. Red Multinivel y Agenda CRM', mine: 'Árbol 13 rangos, clientes manuales, CRM', relation: 'Coincide', notes: '' },
+      { id: 'admin', name: '6. Catálogo Cosmético y Scraping', mine: 'Ficha INCI/notas, media y sync scrap', relation: 'Complementa (mío)', notes: '' },
+      { id: 'extra', name: 'Extras de tu App (nuevas Mini-Apps)', mine: 'No incluido hoy', relation: 'Complementa (tuyo)', notes: '' }
+    ];
+
+    function loadRows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : defaultRows;
+      } catch {
+        return defaultRows;
+      }
+    }
+
+    let comparisonRows = loadRows();
+    const tbody = document.getElementById('comparisonBody');
+
+    function saveRows() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comparisonRows)); } catch {}
+    }
+
+    function renderTable() {
+      tbody.innerHTML = '';
+      comparisonRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${row.name}</strong></td>
+          <td style="color: var(--text-muted);">${row.mine}</td>
+          <td>
+            <select class="cmp-select" data-idx="${idx}">
+              <option value="Coincide" ${row.relation === 'Coincide' ? 'selected' : ''}>Coincide (ambos)</option>
+              <option value="Complementa (mío)" ${row.relation === 'Complementa (mío)' ? 'selected' : ''}>Complementa (lo aporto yo)</option>
+              <option value="Complementa (tuyo)" ${row.relation === 'Complementa (tuyo)' ? 'selected' : ''}>Complementa (lo aportas tú)</option>
+              <option value="Construir nuevo" ${row.relation === 'Construir nuevo' ? 'selected' : ''}>Construir de cero</option>
+              <option value="Descartar por ahora" ${row.relation === 'Descartar por ahora' ? 'selected' : ''}>Aparcar para más adelante</option>
+            </select>
+          </td>
+          <td>
+            <input class="cmp-input" type="text" data-idx="${idx}" placeholder="Escribe aquí qué decidís en la reunión..." value="${row.notes.replace(/"/g, '&quot;')}" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('select.cmp-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          comparisonRows[i].relation = e.target.value;
+          saveRows();
+        });
+      });
+
+      tbody.querySelectorAll('input.cmp-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          comparisonRows[i].notes = e.target.value;
+          saveRows();
+        });
+      });
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const dateStr = new Date().toISOString().slice(0, 10);
+      let md = `# Acuerdos de reunión — Monorepo Next.js (${dateStr})\n\n`;
+      md += `| Mini-App / Bloque | Estado en Meta-Catalog | Relación | Acuerdo |\n`;
+      md += `| :--- | :--- | :--- | :--- |\n`;
+      comparisonRows.forEach(r => {
+        md += `| ${r.name} | ${r.mine} | ${r.relation} | ${r.notes || '—'} |\n`;
+      });
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `acuerdos-reunion-monorepo-${dateStr}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderTable();
+    renderSlideState();
+  </script>
+</body>
+</html>

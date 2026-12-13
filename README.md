@@ -29,3 +29,7 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 ### Fase 4: Cierre y validación
 - [x] [04 — Backlog e inconsistencias funcionales](./docs/04-backlog-e-inconsistencias.md)
 - [x] Revisión cruzada de cobertura, permisos y dependencias
+
+### Fase 5: Material de reunión y puesta en común
+- [x] [05 — Minuta previa de reunión comparativa](./docs/05-minuta-reunion-comparativa.md)
+- [x] [06 — Presentación interactiva de Mini-Apps (HTML)](./docs/06-presentacion-reunion.html)
