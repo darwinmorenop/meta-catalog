@@ -21,8 +21,8 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 ### Fase 3: Módulos funcionales
 - [x] [Módulo 01 — Store y Cart](./docs/modules/01-store-y-cart.md)
 - [x] [Módulo 02 — Products](./docs/modules/02-products.md)
-- [ ] [Módulo 03 — Inventory e Inbound](./docs/modules/03-inventory-e-inbound.md)
-- [ ] [Módulo 04 — Sales](./docs/modules/04-sales.md)
+- [x] [Módulo 03 — Inventory e Inbound](./docs/modules/03-inventory-e-inbound.md)
+- [x] [Módulo 04 — Sales](./docs/modules/04-sales.md)
 - [ ] [Módulo 05 — Users](./docs/modules/05-users.md)
 - [ ] [Módulo 06 — Admin y Scraps](./docs/modules/06-admin-y-scraps.md)
 

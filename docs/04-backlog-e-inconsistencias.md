@@ -37,5 +37,14 @@
 - **Umbral de stock bajo inconsistente:** `ProductDashboardComponent` usa `< 10` fijo, mientras que `ProductStockDetailComponent` usa `min_stock_alert || 10`.
 - **Desfase de unidad de atributo:** `ProductAttributes` (entidad) admite `'ml' | 'gr'`, mientras que el formulario de edición `ProductAttributesEditComponent` añade `'oz'`.
 
+### Bloque C — Inventory, Inbound y Sales
+- **Campo `description` omitido en alta de Inbound:** En `/inventory/inbound/register`, `description` es obligatorio en el formulario, pero no se envía en el payload de `registerInbound`.
+- **Sin feedback visual si falta producto en alta de Inbound:** Si se pulsa guardar sin añadir productos, solo se hace `logger.error` (no se muestra toast ni alerta al usuario).
+- **Ver detalle de línea de Inbound sin implementar:** En `/inventory/inbound/:id` y `/edit`, al pulsar ver línea solo muestra el toast *"En el futuro cruzar informacion de precios en el momento que se creó el stock"*.
+- **Enlace desde Movimientos va al listado general:** En `/inventory/movements/:productId/:userId`, ver el documento origen navega a `/sales` o `/inventory/inbound` en lugar de al detalle concreto `:id`.
+- **Redirección tras crear venta nueva usa `saleId = null`:** En `SaleRegisterComponent.save()`, tras guardar una venta nueva se navega a `['/sales', this.saleId]` siendo `this.saleId` nulo en modo creación.
+- **Botones de escritura en Sales visibles para `Pro`:** En `/sales`, `/sales/:id` y `/sales/inventory/:productId/:userId`, los botones de crear/editar/anular no están ocultos por directiva de permisos.
+- **Omitido `description` de cabecera al editar/vincular líneas desde `sale-inventory-detail`:** El payload reconstruido al guardar una línea individual no reenvía `description` de la venta.
+
 ## 3. Decisiones funcionales abiertas
 <!-- Dudas o discrepancias que requieran confirmación de negocio. -->
