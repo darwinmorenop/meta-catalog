@@ -25,5 +25,17 @@
 - **Typo en `UserRankEnum`:** `directora_regional_estella` (etiqueta *"Directora Regional Estella"*, posiblemente *"Estrella"*).
 - **Cambio de sponsor al actualizar usuario:** `UserUpdateModel` omite explícitamente `sponsorId` (`Omit<UserCreateModel, 'sponsorId'>`), confirmando la tarea pendiente del backlog original.
 
+### Bloque B — Store, Cart y Products
+- **Store sin buscador ni filtros:** `/store` muestra todo el catálogo sin barra de búsqueda, filtro por categoría/marca ni ordenación.
+- **Store sin control de permisos por botón:** Los usuarios `Free` ven los botones de seguimiento de precio, aviso de stock y añadir a lista personalizada.
+- **Botón "Añadir a una lista" en Store sin implementar:** Solo muestra el toast *"Funcionalidad de añadir a lista personalizada en construcción"*.
+- **Sin flujo de checkout desde Store/Cart:** No existe acción para convertir artículos del carrito en un documento de venta (`Sale`).
+- **Bug menor en `toggleStockNotifier`:** Si la respuesta del servidor difiere del estado optimista, fuerza `true` en lugar de usar el valor booleano real devuelto.
+- **Edición de producto sin persistencia:** `ProductGeneralEditComponent.onSave()`, `ProductAttributesEditComponent.onSave()` y `ProductDashboardComponent.onDelete()` solo escriben en `loggerService` (no guardan/eliminan en base de datos).
+- **Componente huérfano `ProductStockEditComponent`:** Contiene formularios de compra y venta dentro de `features/products/stock/`, pero no está enlazado en ninguna ruta.
+- **Stock Entry Detail depende de memoria y no soporta `userId = '0'`:** Si se recarga la página `/inventory/stock-entry/:productId/:userId` directamente, redirige al dashboard. Además, en ámbito `Todos` navega a `userId = 0`, pero la consulta se salta cuando `userId === '0'`.
+- **Umbral de stock bajo inconsistente:** `ProductDashboardComponent` usa `< 10` fijo, mientras que `ProductStockDetailComponent` usa `min_stock_alert || 10`.
+- **Desfase de unidad de atributo:** `ProductAttributes` (entidad) admite `'ml' | 'gr'`, mientras que el formulario de edición `ProductAttributesEditComponent` añade `'oz'`.
+
 ## 3. Decisiones funcionales abiertas
 <!-- Dudas o discrepancias que requieran confirmación de negocio. -->
