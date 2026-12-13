@@ -13,10 +13,10 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 - [x] Tareas heredadas trasladadas a [04-backlog-e-inconsistencias.md](./docs/04-backlog-e-inconsistencias.md)
 
 ### Fase 2: Núcleo funcional
-- [ ] [00 — Visión general y mapa de módulos](./docs/00-vision-general.md)
+- [x] [00 — Visión general y mapa de módulos](./docs/00-vision-general.md)
 - [x] [01 — Roles, permisos y acceso](./docs/01-roles-permisos-y-acceso.md)
 - [x] [02 — Modelo de dominio funcional](./docs/02-modelo-de-dominio-funcional.md)
-- [ ] [03 — Flujos transversales](./docs/03-flujos-transversales.md)
+- [x] [03 — Flujos transversales](./docs/03-flujos-transversales.md)
 
 ### Fase 3: Módulos funcionales
 - [x] [Módulo 01 — Store y Cart](./docs/modules/01-store-y-cart.md)
@@ -27,5 +27,5 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 - [x] [Módulo 06 — Admin y Scraps](./docs/modules/06-admin-y-scraps.md)
 
 ### Fase 4: Cierre y validación
-- [ ] [04 — Backlog e inconsistencias funcionales](./docs/04-backlog-e-inconsistencias.md)
-- [ ] Revisión cruzada de cobertura, permisos y dependencias
+- [x] [04 — Backlog e inconsistencias funcionales](./docs/04-backlog-e-inconsistencias.md)
+- [x] Revisión cruzada de cobertura, permisos y dependencias
