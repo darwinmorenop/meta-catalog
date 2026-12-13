@@ -1,11 +1,31 @@
-# Future tasks
+# Meta-Catalog — Documentación Funcional
 
-- [ ] Remove scrap_at in product_source table
-- [ ] Link scrap_client with client_table
-- [ ] Create scrap inconsistencies like: Product with no product_source
-- [ ] Create multimedia inconsistencies like: Product with no images
-- [ ] sku INT- is an inconsistency. Product with category unknown
-- [ ] change sponsor when update
-- [ ] permission in app: directive, button_disable, etc. Application client and admin not downloan html o js (guardAdmin)
+Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalog** (ERP de gestión y venta de productos de cosmética).
 
+> **Objetivo:** Documentar todas las funcionalidades, flujos de usuario, reglas de negocio, permisos y entidades del sistema a nivel funcional.
 
+---
+
+## Progreso general
+
+### Fase 1: Preparación
+- [x] Estructura inicial en `/docs` y panel de seguimiento en `README.md`
+- [x] Tareas heredadas trasladadas a [04-backlog-e-inconsistencias.md](./docs/04-backlog-e-inconsistencias.md)
+
+### Fase 2: Núcleo funcional
+- [ ] [00 — Visión general y mapa de módulos](./docs/00-vision-general.md)
+- [x] [01 — Roles, permisos y acceso](./docs/01-roles-permisos-y-acceso.md)
+- [x] [02 — Modelo de dominio funcional](./docs/02-modelo-de-dominio-funcional.md)
+- [ ] [03 — Flujos transversales](./docs/03-flujos-transversales.md)
+
+### Fase 3: Módulos funcionales
+- [ ] [Módulo 01 — Store y Cart](./docs/modules/01-store-y-cart.md)
+- [ ] [Módulo 02 — Products](./docs/modules/02-products.md)
+- [ ] [Módulo 03 — Inventory e Inbound](./docs/modules/03-inventory-e-inbound.md)
+- [ ] [Módulo 04 — Sales](./docs/modules/04-sales.md)
+- [ ] [Módulo 05 — Users](./docs/modules/05-users.md)
+- [ ] [Módulo 06 — Admin y Scraps](./docs/modules/06-admin-y-scraps.md)
+
+### Fase 4: Cierre y validación
+- [ ] [04 — Backlog e inconsistencias funcionales](./docs/04-backlog-e-inconsistencias.md)
+- [ ] Revisión cruzada de cobertura, permisos y dependencias
