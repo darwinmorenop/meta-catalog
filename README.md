@@ -23,8 +23,8 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 - [x] [Módulo 02 — Products](./docs/modules/02-products.md)
 - [x] [Módulo 03 — Inventory e Inbound](./docs/modules/03-inventory-e-inbound.md)
 - [x] [Módulo 04 — Sales](./docs/modules/04-sales.md)
-- [ ] [Módulo 05 — Users](./docs/modules/05-users.md)
-- [ ] [Módulo 06 — Admin y Scraps](./docs/modules/06-admin-y-scraps.md)
+- [x] [Módulo 05 — Users](./docs/modules/05-users.md)
+- [x] [Módulo 06 — Admin y Scraps](./docs/modules/06-admin-y-scraps.md)
 
 ### Fase 4: Cierre y validación
 - [ ] [04 — Backlog e inconsistencias funcionales](./docs/04-backlog-e-inconsistencias.md)

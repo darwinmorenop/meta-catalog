@@ -46,5 +46,11 @@
 - **Botones de escritura en Sales visibles para `Pro`:** En `/sales`, `/sales/:id` y `/sales/inventory/:productId/:userId`, los botones de crear/editar/anular no están ocultos por directiva de permisos.
 - **Omitido `description` de cabecera al editar/vincular líneas desde `sale-inventory-detail`:** El payload reconstruido al guardar una línea individual no reenvía `description` de la venta.
 
+### Bloque D — Users, Admin y Scraps
+- **Creación de perfil sin campo `slug`:** En `UserProfileDialogComponent` solo se editan `name` y `description` (no hay campo para asignar `slug` al crear un perfil nuevo).
+- **Prevención incompleta de ciclos en categorías:** `CategoryDialogComponent` impide que una categoría sea su propio padre, pero no excluye a sus subcategorías descendientes.
+- **Borrado de scrap deshabilitado en UI:** `ScrapsDashboardComponent` implementa `deleteScrap`, pero `tableConfig.actions.delete` está en `false`.
+- **Inconsistencias de scrap y multimedia pendientes:** Sin pantallas aún para detectar productos sin `product_source`, productos sin imágenes o productos con SKU `INT-` (categoría desconocida).
+
 ## 3. Decisiones funcionales abiertas
 <!-- Dudas o discrepancias que requieran confirmación de negocio. -->
