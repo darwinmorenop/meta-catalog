@@ -7,7 +7,7 @@
       </button>
       <div class="user-info-brief" *ngIf="user() as u">
         <div class="avatar-container">
-          <img [src]="u.image || 'assets/images/default-avatar.png'" [alt]="u.fullName">
+          <img [src]="u.image || 'assets/images/default-avatar.svg'" [alt]="u.fullName">
         </div>
         <div class="text-info">
           <h1>{{ u.fullName }}</h1>
@@ -67,7 +67,7 @@
         <mat-card-content>
           <div class="sponsor-brief" *ngIf="u.sponsorId; else noSponsor">
             <div class="avatar-sm">
-              <img [src]="u.sponsorImage || 'assets/images/default-avatar.png'" alt="Sponsor">
+              <img [src]="u.sponsorImage || 'assets/images/default-avatar.svg'" alt="Sponsor">
             </div>
             <div class="sponsor-text">
               <span class="rank">{{ getRankLabel(u.sponsorRank!) }}</span>
@@ -144,7 +144,7 @@
                 <div class="node-content leaf level-{{node.relativeLevel}}">
                   <div class="level-badge">N{{node.relativeLevel}}</div>
                   <div class="avatar-xs">
-                      <img [src]="node.image || 'assets/images/default-avatar.png'" [alt]="node.fullName">
+                      <img [src]="node.image || 'assets/images/default-avatar.svg'" [alt]="node.fullName">
                   </div>
                   <div class="node-text">
                       <span class="user-rank">{{ getRankLabel(node.rank) }}</span>
@@ -172,7 +172,7 @@
                 <div class="node-content leader level-{{node.relativeLevel}}">
                   <div class="level-badge">N{{node.relativeLevel}}</div>
                   <div class="avatar-xs">
-                      <img [src]="node.image || 'assets/images/default-avatar.png'" [alt]="node.fullName">
+                      <img [src]="node.image || 'assets/images/default-avatar.svg'" [alt]="node.fullName">
                   </div>
                   <div class="node-text">
                     <span class="user-rank">{{ getRankLabel(node.rank) }}</span>

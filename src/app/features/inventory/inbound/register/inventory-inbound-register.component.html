@@ -32,7 +32,7 @@
               <span class="field-label">Usuario Origen (Source)</span>
               <div class="user-badge-container" *ngIf="selectedSourceUser() as user; else noSource">
                 <div class="user-badge">
-                  <img [src]="user.image || 'assets/images/default-avatar.png'" [alt]="user.firstName">
+                  <img [src]="user.image || 'assets/images/default-avatar.svg'" [alt]="user.firstName">
                   <div class="user-details">
                     <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
                     <span class="user-id">{{ user.identifier }}</span>
@@ -58,7 +58,7 @@
               <span class="field-label">Usuario Destino (Target)</span>
               <div class="user-badge-container" *ngIf="selectedTargetUser() as user; else noTarget">
                 <div class="user-badge">
-                  <img [src]="user.image || 'assets/images/default-avatar.png'" [alt]="user.firstName">
+                  <img [src]="user.image || 'assets/images/default-avatar.svg'" [alt]="user.firstName">
                   <div class="user-details">
                     <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
                     <span class="user-id">{{ user.identifier }}</span>

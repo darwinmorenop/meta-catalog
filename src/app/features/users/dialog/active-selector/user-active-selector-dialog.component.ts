@@ -4,7 +4,8 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { UserSelectorComponent } from 'src/app/features/users/components/user-selector/user-selector.component';
 
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
+import { AuthUserAdminService } from 'src/app/core/services/admin/auth/auth.user.admin.service';
 import { UserDashboardModel } from 'src/app/core/models/users/user.model';
 
 // No specific interface needed for active selector as it uses global state
@@ -22,16 +23,17 @@ import { UserDashboardModel } from 'src/app/core/models/users/user.model';
   styleUrl: 'user-active-selector-dialog.component.scss'
 })
 export class UserActiveSelectorDialogComponent {
-  userService = inject(UserService);
+  userService = inject(AuthUserService);
+  adminService = inject(AuthUserAdminService);
   dialogRef = inject(MatDialogRef<UserActiveSelectorDialogComponent>);
 
   onUserSelected(selectedUser: UserDashboardModel) {
-    this.userService.setCurrentUser(selectedUser);
+    this.adminService.simulateUser(selectedUser);
     this.dialogRef.close(selectedUser);
   }
 
   clearActiveUser() {
-    this.userService.setCurrentUser(null);
+    this.adminService.simulateUser(null);
     this.dialogRef.close(null);
   }
 }

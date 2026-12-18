@@ -7,9 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { UserService } from 'src/app/core/services/users/user.service';
-import { UserEntity } from 'src/app/shared/entity/user.entity';
 import { UserReadService } from 'src/app/core/services/admin/users/main/read/user-read.service';
+import { LoggerService } from 'src/app/core/services/logger/logger.service';
 
 @Component({
   selector: 'app-user-search-existing-dialog',
@@ -30,6 +29,7 @@ import { UserReadService } from 'src/app/core/services/admin/users/main/read/use
 export class UserSearchExistingDialogComponent {
   private fb = inject(FormBuilder);
   private userReadService = inject(UserReadService);
+  private loggerService = inject(LoggerService);
   private dialogRef = inject(MatDialogRef<UserSearchExistingDialogComponent>);
 
   searchForm: FormGroup = this.fb.group({
@@ -66,7 +66,7 @@ export class UserSearchExistingDialogComponent {
       error: (err) => {
         this.isLoading.set(false);
         this.errorMessage.set('Ocurrió un error al buscar al usuario.');
-        console.error(err);
+        this.loggerService.error(err);
       }
     });
   }

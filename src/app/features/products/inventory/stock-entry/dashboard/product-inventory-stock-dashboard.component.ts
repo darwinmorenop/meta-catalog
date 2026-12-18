@@ -15,7 +15,7 @@ import { UserSimpleSelectorDialogComponent, UserSimpleSelectorData } from 'src/a
 // Services & Models
 import { ProductInventoryStockEntryService } from 'src/app/core/services/products/product-inventory-stock-entry.service';
 import { StockScopeType } from 'src/app/core/services/products/dao/product-inventory-stock-entry.dao.supabase.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
@@ -43,7 +43,7 @@ import { ProductInventoryStockEntryDashboardEntity } from 'src/app/shared/entity
 })
 export class ProductInventoryStockDashboardComponent implements OnInit {
   private readonly stockService = inject(ProductInventoryStockEntryService);
-  private readonly userService = inject(UserService);
+  private readonly userService = inject(AuthUserService);
   private readonly loggerService = inject(LoggerService);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);

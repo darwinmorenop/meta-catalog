@@ -13,8 +13,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 
-import { UserAgendaService } from 'src/app/core/services/users/user.agenda.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { UserAgendaService } from 'src/app/core/services/agenda/user.agenda.service';
 import { UserAgendaDashboardEntity } from 'src/app/shared/entity/view/user.agenda.dashboard.entity';
 import { UserSearchExistingDialogComponent } from './search-existing/user-search-existing-dialog.component';
 import { UserDashboardModel } from 'src/app/core/models/users/user.model';
@@ -23,6 +22,8 @@ import { UserEntity } from 'src/app/shared/entity/user.entity';
 import { UserAgendaHistory } from "src/app/shared/entity/user.agenda.entity";
 import { UserAgendaCreateRcpResponseEntity } from 'src/app/shared/entity/rcp/user.agenda.rcp.entity';
 import { UserAgendaHistoryDialogComponent } from './history/user-agenda-history-dialog.component';
+import { LoggerService } from 'src/app/core/services/logger/logger.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 
 export interface UserAgendaDialogData {
   contact: UserAgendaDashboardEntity | null;
@@ -53,7 +54,8 @@ export interface UserAgendaDialogData {
 export class UserAgendaDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private agendaService = inject(UserAgendaService);
-  private userService = inject(UserService);
+  private authUserService = inject(AuthUserService);
+  private loggerService = inject(LoggerService);
   private dialog = inject(MatDialog);
   readonly dialogRef = inject(MatDialogRef<UserAgendaDialogComponent>);
   readonly data = inject<UserAgendaDialogData>(MAT_DIALOG_DATA);
@@ -180,7 +182,7 @@ export class UserAgendaDialogComponent implements OnInit {
                 this.historyFetched.set(true);
                 this.openHistoryDialog(type);
             },
-            error: (err) => console.error(err)
+            error: (err) => this.loggerService.error(err)
         });
     } else {
         this.openHistoryDialog(type);
@@ -249,7 +251,7 @@ export class UserAgendaDialogComponent implements OnInit {
   createContact() {
     if (this.form.invalid) return;
 
-    const currentUser = this.userService.currentUser();
+    const currentUser = this.authUserService.currentUser();
     if (!currentUser) return;
 
     const val = this.form.value;
@@ -280,7 +282,7 @@ export class UserAgendaDialogComponent implements OnInit {
           }
         },
         error: (err) => {
-          console.error(err);
+          this.loggerService.error(err);
           this.apiError.set('Error desconocido');
         }
     });
@@ -289,7 +291,7 @@ export class UserAgendaDialogComponent implements OnInit {
   linkExisting() {
     if (this.linkForm.invalid) return;
 
-    const currentUser = this.userService.currentUser();
+    const currentUser = this.authUserService.currentUser();
     if (!currentUser) return;
 
     const val = this.linkForm.value;
@@ -310,7 +312,7 @@ export class UserAgendaDialogComponent implements OnInit {
           }
         },
         error: (err) => {
-          console.error(err);
+          this.loggerService.error(err);
           this.apiError.set('Error desconocido');
         }
     });
@@ -340,7 +342,7 @@ export class UserAgendaDialogComponent implements OnInit {
 
     this.agendaService.update(payload).subscribe({
         next: (res) => this.dialogRef.close(res),
-        error: (err) => console.error(err)
+        error: (err) => this.loggerService.error(err)
     });
   }
 }

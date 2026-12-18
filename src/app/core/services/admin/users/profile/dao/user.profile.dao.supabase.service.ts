@@ -5,7 +5,7 @@ import { UserEntity } from 'src/app/shared/entity/user.entity';
 import { UserNetworkDetail, UserSponsorEntity } from 'src/app/shared/entity/rcp/user.rcp.entity';
 import { UserRankEnum } from 'src/app/core/models/users/user.model';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 import { UserProfile } from 'src/app/shared/entity/user.profile.entity';
 
 @Injectable({
@@ -21,7 +21,7 @@ export class UserProfileDaoSupabaseService {
 
   getAll(): Observable<UserProfile[]> {
     return from(
-      this.supabaseService.fromUsers('user_profile')
+      this.supabaseService.getSupabaseClient().from('user_profile')
         .select('*')
         .order('name')
     ).pipe(
@@ -31,7 +31,7 @@ export class UserProfileDaoSupabaseService {
 
   getById(id: string): Observable<UserProfile> {
     return from(
-      this.supabaseService.fromUsers('user_profile')
+      this.supabaseService.getSupabaseClient().from('user_profile')
         .select('*')
         .eq('id', id)
         .single()
@@ -48,7 +48,7 @@ export class UserProfileDaoSupabaseService {
 
   insert(userProfile: UserProfile): Observable<UserProfile> {
     return from(
-      this.supabaseService.fromUsers('user_profile')
+      this.supabaseService.getSupabaseClient().from('user_profile')
         .insert(userProfile)
         .select()
         .single()
@@ -62,7 +62,7 @@ export class UserProfileDaoSupabaseService {
 
   update(userProfile: UserProfile): Observable<UserProfile> {
     return from(
-      this.supabaseService.fromUsers('user_profile')
+      this.supabaseService.getSupabaseClient().from('user_profile')
         .update(userProfile)
         .eq('id', userProfile.id)
         .select()
@@ -77,7 +77,7 @@ export class UserProfileDaoSupabaseService {
 
   delete(id: string): Observable<boolean> {
     return from(
-      this.supabaseService.fromUsers('user_profile')
+      this.supabaseService.getSupabaseClient().from('user_profile')
         .delete()
         .eq('id', id)
     ).pipe(

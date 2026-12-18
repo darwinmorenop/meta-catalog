@@ -5,7 +5,7 @@ import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { ProductMediaEntity } from 'src/app/shared/entity/product.media.entity';
 import { ProductDashboardMediaEntity } from 'src/app/shared/entity/view/product.media.dashboard.entity';
 import { MediaRcpOrderRequestEntity, MediaRcpOrderResponseEntity } from 'src/app/shared/entity/rcp/media.rcp.entity';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +22,7 @@ export class ProductMediaDaoSupabaseService {
 
   getMediaByProductId(productId: string): Observable<ProductMediaEntity[]> {
     const context = 'getMediaByProductId';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .select('*')
       .eq('product_id', productId)
       .order('display_order', { ascending: true });
@@ -41,7 +41,7 @@ export class ProductMediaDaoSupabaseService {
 
   getAllMediaDashboardData(): Observable<ProductDashboardMediaEntity[]> {
     const context = 'getAllMediaDashboardData';
-    const promise = this.supabaseService.getSupabaseClient().schema('public').from(this.VIEW_DASHBOARD_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.VIEW_DASHBOARD_NAME)
       .select('*')
 
     return from(promise).pipe(
@@ -57,7 +57,7 @@ export class ProductMediaDaoSupabaseService {
   }
   createMedia(media: Partial<ProductMediaEntity>): Observable<ProductMediaEntity | null> {
     const context = 'createMedia';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .insert(media)
       .select()
       .single();
@@ -76,7 +76,7 @@ export class ProductMediaDaoSupabaseService {
 
   updateMedia(id: number, media: Partial<ProductMediaEntity>): Observable<ProductMediaEntity | null> {
     const context = 'updateMedia';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .update(media)
       .eq('id', id)
       .select()
@@ -106,7 +106,7 @@ export class ProductMediaDaoSupabaseService {
 
   deleteMedia(id: number): Observable<boolean> {
     const context = 'deleteMedia';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .delete()
       .eq('id', id);
 

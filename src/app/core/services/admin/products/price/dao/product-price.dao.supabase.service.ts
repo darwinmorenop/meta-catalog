@@ -6,7 +6,7 @@ import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { ProductDashboardPriceEntity } from 'src/app/shared/entity/view/product.price.dashboard.entity';
 import { PriceHistoryEntity } from 'src/app/shared/entity/price.history.entity';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +24,7 @@ export class ProductPriceDaoSupabaseService {
 
   getPriceHistoryByProductId(productId: string): Observable<PriceHistoryEntity[]> {
     const context = 'getPriceHistoryByProductId';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .select('*')
       .eq('product_id', productId)
       .order('updated_at', { ascending: false });
@@ -43,7 +43,7 @@ export class ProductPriceDaoSupabaseService {
 
   getAllPriceHistoryDashboardData(): Observable<ProductDashboardPriceEntity[]> {
     const context = 'getAllPriceHistoryDashboardData';
-    const promise = this.supabaseService.getSupabaseClient().schema('public').from(this.VIEW_DASHBOARD_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.VIEW_DASHBOARD_NAME)
       .select('*')
 
     return from(promise).pipe(
@@ -61,7 +61,7 @@ export class ProductPriceDaoSupabaseService {
   createPriceHistory(priceHistory: Partial<PriceHistoryEntity> & { product_id: string }): Observable<boolean> {
     const context = 'createPriceHistory';
     this.logger.debug(`Creating price history for product ${priceHistory.product_id}`, this.CLASS_NAME, context);
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .insert(priceHistory);
 
     return from(promise).pipe(
@@ -79,7 +79,7 @@ export class ProductPriceDaoSupabaseService {
   updatePriceHistory(id: number, priceHistory: Partial<PriceHistoryEntity>): Observable<boolean> {
     const context = 'updatePriceHistory';
     this.logger.debug(`Updating price history for product ${id} with data:${JSON.stringify(priceHistory)}`, this.CLASS_NAME, context);
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .update(priceHistory)
       .eq('id', id);
 
@@ -97,7 +97,7 @@ export class ProductPriceDaoSupabaseService {
 
   deletePriceHistory(id: number): Observable<boolean> {
     const context = 'deletePriceHistory';
-    const promise = this.supabaseService.fromCatalog(this.TABLE_NAME)
+    const promise = this.supabaseService.getSupabaseClient().from(this.TABLE_NAME)
       .delete()
       .eq('id', id);
 

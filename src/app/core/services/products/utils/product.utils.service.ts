@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { ProductCompleteEntity } from "src/app/shared/entity/view/product.complete.entity";
 import { Product } from "src/app/core/models/products/product.model";
 import { ProductStatusEnum } from "src/app/core/models/products/product.status.enum";
@@ -6,11 +6,13 @@ import { ProductAttributes, ProductAttributesGender, ProductAttributesUnit, Prod
 import { ProductCategory, ProductCategoryBreadcrumb } from "src/app/core/models/products/product.category.model";
 import { ProductPricing } from "src/app/core/models/products/product.pricing.model";
 import { ProductStockInfo } from "src/app/core/models/products/product.stock.info.model";
+import { LoggerService } from "src/app/core/services/logger/logger.service";
 
 @Injectable({
     providedIn: 'root'
 })
 export class ProductUtilsService {
+    private loggerService = inject(LoggerService);
 
     constructor() { }
 
@@ -95,7 +97,7 @@ export class ProductUtilsService {
                 videos: details.videos
             };
         } catch (error) {
-            console.error('Error parsing product details:', error);
+            this.loggerService.error('Error parsing product details:', error);
             return {
                 description: [],
                 benefits: [],

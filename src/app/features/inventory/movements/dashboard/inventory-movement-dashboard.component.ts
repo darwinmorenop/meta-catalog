@@ -13,7 +13,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
 import { InventoryMovementService } from 'src/app/core/services/inventory/inventory-movement.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
@@ -45,7 +45,7 @@ export type MovementScopeType = 'Personal' | 'Grupal' | 'Todos';
 })
 export class InventoryMovementDashboardComponent implements OnInit {
   private readonly movementService = inject(InventoryMovementService);
-  private readonly userService = inject(UserService);
+  private readonly userService = inject(AuthUserService);
   private readonly loggerService = inject(LoggerService);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);

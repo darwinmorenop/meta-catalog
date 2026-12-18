@@ -9,8 +9,6 @@ import { UserWriteDaoSupabaseService } from 'src/app/core/services/admin/users/m
 export class UserWriteService {
   private userWriteDaoSupabaseService = inject(UserWriteDaoSupabaseService);
 
-
-
   insert(user: UserEntity): Observable<UserEntity> {
     return this.userWriteDaoSupabaseService.insert(user);
   }

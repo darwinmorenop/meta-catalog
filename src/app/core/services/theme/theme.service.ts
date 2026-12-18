@@ -1,5 +1,6 @@
 import { Injectable, signal, effect, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 
 export type ThemeType = 'light' | 'dark';
 
@@ -8,6 +9,7 @@ export type ThemeType = 'light' | 'dark';
 })
 export class ThemeService {
   private document = inject(DOCUMENT);
+  private authUserService = inject(AuthUserService);
   
   // Signal to hold the current theme
   theme = signal<ThemeType>(this.getInitialTheme());
@@ -18,6 +20,13 @@ export class ThemeService {
       const currentTheme = this.theme();
       this.applyTheme(currentTheme);
       localStorage.setItem('theme', currentTheme);
+    });
+
+    effect(() => {
+      const userData = this.authUserService.currentUserData();
+      if (userData) {
+        this.theme.set(userData.user_theme as ThemeType);
+      }
     });
   }
 

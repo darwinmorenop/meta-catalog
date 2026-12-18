@@ -6,7 +6,7 @@ import { SaleDashboardEntity, SaleDetailedEntity } from 'src/app/shared/entity/v
 import { ProductSalesStats, SaleInsertRcpEntity, UpsertSaleRequest, UpsertSaleResponse } from 'src/app/shared/entity/rcp/sale.rcp.entity';
 import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service';
 import { SaleStatusLabels } from 'src/app/shared/entity/sale.entity';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +22,7 @@ export class SaleDaoSupabaseService {
 
   getAllDashboardData(userIds?: string[]): Observable<SaleDashboardEntity[]> {
     const context = 'getAllDashboardData';
-    let query = this.supabaseService.fromTier('v_sales')
+    let query = this.supabaseService.getSupabaseClient().from('v_sales')
       .select('*');
 
     if (userIds && userIds.length > 0) {
@@ -69,7 +69,7 @@ export class SaleDaoSupabaseService {
 
   getSaleByIdDetailedData(id: number): Observable<SaleDetailedEntity[]> {
     const context = 'getSaleByIdDetailedData';
-    const query = this.supabaseService.fromTier('v_sale_items')
+    const query = this.supabaseService.getSupabaseClient().from('v_sale_items')
       .select('*')
       .eq('sale_id', id);
 
@@ -111,7 +111,7 @@ export class SaleDaoSupabaseService {
 
   getSalesByProductId(productId: number, userIds?: string[]): Observable<SaleDetailedEntity[]> {
     const context = 'getSalesByProductId';
-    let query = this.supabaseService.fromTier('v_sale_items')
+    let query = this.supabaseService.getSupabaseClient().from('v_sale_items')
       .select('*')
       .eq('product_id', productId);
 

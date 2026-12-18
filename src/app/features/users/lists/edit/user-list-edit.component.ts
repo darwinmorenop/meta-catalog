@@ -14,8 +14,9 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { rxResource } from '@angular/core/rxjs-interop';
 
-import { UserListService } from 'src/app/core/services/users/user.list.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { UserListService } from 'src/app/core/services/list/user.list.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
+import { AuthUserAdminService } from 'src/app/core/services/admin/auth/auth.user.admin.service';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
@@ -53,7 +54,8 @@ export class UserListEditComponent {
   private router = inject(Router);
   private fb = inject(FormBuilder);
   private listService = inject(UserListService);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
+  private adminService = inject(AuthUserAdminService);
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
   private loggerService = inject(LoggerService);
@@ -121,7 +123,7 @@ export class UserListEditComponent {
     effect(() => {
       const list = this.listDataResource.value() as any;
       const items = this.listItemsResource.value() as any[];
-      const allUsers = this.userService.users();
+      const allUsers = this.adminService.users();
       const currentUser = this.userService.currentUser();
 
       if (this.isEdit()) {
@@ -133,7 +135,7 @@ export class UserListEditComponent {
             is_private: list.is_private
           }, { emitEvent: false });
 
-          const owner = allUsers.find(u => u.id === list.owner_id);
+          const owner = allUsers.find((u: UserDashboardModel) => u.id === list.owner_id);
           if (owner) {
             this.selectedOwner.set(owner);
           }

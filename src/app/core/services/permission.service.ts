@@ -1,14 +1,12 @@
 import { Injectable, inject, computed } from '@angular/core';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { Action, Resource, ProfileSlug } from 'src/app/shared/entity/user.profile.entity';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PermissionService {
-  private userService = inject(UserService);
-
-  currentUserProfile = this.userService.currentUserProfile;
+  private userService = inject(AuthUserService);
 
   private readonly profileWeights: Record<string, number> = {
     [ProfileSlug.admin]: 4,
@@ -19,15 +17,15 @@ export class PermissionService {
   };
 
   hasPermission(resource: Resource, action: Action): boolean {
-    const profile = this.currentUserProfile();
+    const profile = this.userService.currentUserData();
 
     // If no profile or no permissions, deny access
-    if (!profile || !profile.permissions) {
+    if (!profile || !profile.profile_permissions) {
       return false;
     }
 
     // Get permissions for the specific resource
-    const resourcePermissions = profile.permissions[resource];
+    const resourcePermissions = profile.profile_permissions[resource];
 
     if (!resourcePermissions) {
         return false;
@@ -43,13 +41,13 @@ export class PermissionService {
   }
 
   hasProfile(slug: ProfileSlug): boolean {
-    const profile = this.currentUserProfile();
+    const profile = this.userService.currentUserData();
     if (!profile) return false;
     
     // Si el perfil actual es admin, tiene todos los perfiles de menor jerarquía
-    if (profile.slug === ProfileSlug.admin) return true;
+    if (profile.profile_slug === ProfileSlug.admin) return true;
 
-    const currentWeight = this.profileWeights[profile.slug as ProfileSlug] ?? -1;
+    const currentWeight = this.profileWeights[profile.profile_slug as ProfileSlug] ?? -1;
     const requiredWeight = this.profileWeights[slug] ?? 999;
     
     return currentWeight >= requiredWeight;

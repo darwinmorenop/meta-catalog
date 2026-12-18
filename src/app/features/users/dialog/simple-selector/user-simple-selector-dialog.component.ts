@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { UserSelectorComponent } from 'src/app/features/users/components/user-selector/user-selector.component';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
+import { AuthUserAdminService } from 'src/app/core/services/admin/auth/auth.user.admin.service';
 import { UserDashboardModel } from 'src/app/core/models/users/user.model';
 
 export interface UserSimpleSelectorData {
@@ -24,12 +25,13 @@ export interface UserSimpleSelectorData {
   styleUrl: 'user-simple-selector-dialog.component.scss'
 })
 export class UserSimpleSelectorDialogComponent {
-  private readonly userService = inject(UserService);
+  private readonly userService = inject(AuthUserService);
+  private readonly adminService = inject(AuthUserAdminService);
   readonly dialogRef = inject(MatDialogRef<UserSimpleSelectorDialogComponent>);
   readonly data = inject<UserSimpleSelectorData>(MAT_DIALOG_DATA, { optional: true });
 
   filteredUsers = computed(() => {
-    const allUsers = this.userService.users();
+    const allUsers = this.adminService.users();
     const userIds = this.data?.userIds || [];
 
     if (userIds.length === 0) return allUsers;

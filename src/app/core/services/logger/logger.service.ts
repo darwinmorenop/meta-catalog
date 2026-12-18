@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { INGXLoggerConfig, NGXLogger, NgxLoggerLevel } from 'ngx-logger';
 import { HttpHeaders } from '@angular/common/http';
+import { APP_TRACE_ID_PREFIX } from 'src/app/shared/models/trace-id';
 
 @Injectable({
   providedIn: 'root'
@@ -22,12 +23,15 @@ export class LoggerService {
     try {
       let tagsCompose = '';
       if (tags) {
-        this.updateHeader('operationId', tags[0]);
-        for (const tag of tags) {
-          tagsCompose += `[${tag}] `;
+        const operationId = tags.find(tag => tag?.startsWith(APP_TRACE_ID_PREFIX));
+        if (operationId) {
+          this.updateHeader('operationId', operationId);
         }
-      } else {
-        this.updateHeader('operationId', 'unknown');
+        tagsCompose = tags
+          .filter(t => t?.trim())
+          .map(t => `[${t}]`)
+          .join(' ');
+        if (tagsCompose) tagsCompose += ' ';
       }
       return tagsCompose + msg;
     } catch (e) {

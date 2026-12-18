@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { UserListDaoSupabaseService } from 'src/app/core/services/users/dao/user.list.dao.supabase.service';
+import { UserListDaoSupabaseService } from 'src/app/core/services/list/dao/user.list.dao.supabase.service';
 import { ListEntity } from 'src/app/shared/entity/list.entity';
 import { ListItemRcpUpsertRequestEntity, ListRcpCopyRequestEntity, ListRcpUpsertRequestEntity } from 'src/app/shared/entity/rcp/list.rcp.entity';
 import { ListItemViewEntity, ListViewEntity } from 'src/app/shared/entity/view/list.view.entity';

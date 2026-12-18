@@ -13,15 +13,16 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ThemeService } from 'src/app/core/services/theme/theme.service';
-import { UserService } from 'src/app/core/services/users/user.service';
 import { UserActiveSelectorDialogComponent } from 'src/app/features/users/dialog/active-selector/user-active-selector-dialog.component';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
+import { AuthUserAdminService } from 'src/app/core/services/admin/auth/auth.user.admin.service';
 import { PermissionService } from 'src/app/core/services/permission.service';
 import { Action, ProfileSlug, Resource } from 'src/app/shared/entity/user.profile.entity';
 import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 import { HasPermissionDirective } from 'src/app/shared/directives/has-permission.directive';
-import { SupabaseAuthService } from 'src/app/core/services/admin/supabase/supabase.auth.service';
+import { SupabaseAuthService } from 'src/app/core/services/supabase/supabase.auth.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 
 @Component({
   selector: 'app-root',
@@ -54,7 +55,8 @@ export class AppComponent {
   private loggerService = inject(LoggerService);
   private readonly CLASS_NAME = AppComponent.name;
   themeService = inject(ThemeService);
-  userService = inject(UserService);
+  authUserService = inject(AuthUserService);
+  authUserAdminService = inject(AuthUserAdminService);
   permissionService = inject(PermissionService);
   authService = inject(AuthService);
   supabaseAuthService = inject(SupabaseAuthService);

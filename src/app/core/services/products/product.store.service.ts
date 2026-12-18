@@ -87,7 +87,7 @@ export class ProductStoreService {
             },
             error: (err) => {
                 // Manejo de errores de red o excepciones no controladas
-                console.error('Critical error in toggleFav sync:', err);
+                this.loggerService.error('Critical error in toggleFav sync:', err);
                 this.rollbackFavorite(productId, previousState);
             }
         });

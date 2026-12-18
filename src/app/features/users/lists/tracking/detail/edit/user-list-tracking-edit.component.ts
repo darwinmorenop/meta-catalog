@@ -10,7 +10,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { rxResource } from '@angular/core/rxjs-interop';
 
-import { UserListService } from 'src/app/core/services/users/user.list.service';
+import { UserListService } from 'src/app/core/services/list/user.list.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { ListItemTrackingTypeEnum, ListItemTrackingTypeLabel } from 'src/app/shared/entity/list.entity';

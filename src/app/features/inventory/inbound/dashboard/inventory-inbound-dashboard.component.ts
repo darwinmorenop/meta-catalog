@@ -11,7 +11,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
 import { InventoryInboundService } from 'src/app/core/services/inventory/inventory-inbound.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { InventoryInboundDashboardEntity, InventoryInboundDashboardDetailedEntity } from 'src/app/shared/entity/view/inventory.dashboard.inbound.entity';
@@ -21,6 +21,7 @@ import { UserNetworkDetail } from 'src/app/shared/entity/rcp/user.rcp.entity';
 import { forkJoin, of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { ProductInventoryStockEntryService } from 'src/app/core/services/products/product-inventory-stock-entry.service';
+import { LoggerService } from 'src/app/core/services/logger/logger.service';
 
 @Component({
   selector: 'app-inventory-inbound-dashboard',
@@ -45,7 +46,8 @@ export class InventoryInboundDashboardComponent {
   private snackBar = inject(MatSnackBar);
   private inboundService = inject(InventoryInboundService);
   private stockService = inject(ProductInventoryStockEntryService);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
+  private loggerService = inject(LoggerService);
 
   scopeControl = new FormControl<'Personal' | 'Grupal' | 'Todos'>('Personal', { nonNullable: true });
   scope = toSignal(this.scopeControl.valueChanges, { initialValue: this.scopeControl.value });
@@ -155,7 +157,7 @@ export class InventoryInboundDashboardComponent {
         }
       },
       error: (err) => {
-        console.error('Error deleting inbound:', err);
+        this.loggerService.error('Error deleting inbound:', err);
         this.snackBar.open('Ocurrió un error al intentar eliminar el inbound', 'Cerrar', { duration: 3000 });
       }
     });

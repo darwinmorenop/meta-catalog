@@ -3,7 +3,7 @@ import { from, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { UserEntity } from 'src/app/shared/entity/user.entity';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 import { UserUtilsService } from '../../utils/user.utils.service';
 
 @Injectable({
@@ -21,7 +21,7 @@ export class UserWriteDaoSupabaseService {
   insert(user: UserEntity): Observable<UserEntity> {
     const dbData = this.userUtilsService.mapToDb(user);
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .insert(dbData)
         .select()
         .single()
@@ -38,7 +38,7 @@ export class UserWriteDaoSupabaseService {
     const context = 'update';
     this.loggerService.debug(`Updating user ${user.id} with data ${JSON.stringify(dbData)}`, this.CLASS_NAME, context);
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .update(dbData)
         .eq('id', user.id)
         .select()
@@ -53,7 +53,7 @@ export class UserWriteDaoSupabaseService {
 
   delete(id: string): Observable<boolean> {
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .delete()
         .eq('id', id)
     ).pipe(

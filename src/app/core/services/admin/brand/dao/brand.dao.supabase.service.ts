@@ -3,7 +3,7 @@ import { from, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { BrandEntity } from 'src/app/shared/entity/brand.entity';
 import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +25,7 @@ export class BrandDaoSupabaseService {
 
   getAll(): Observable<BrandEntity[]> {
     return from(
-      this.supabaseService.fromCatalog('brand')
+      this.supabaseService.getSupabaseClient().from('brand')
         .select('*')
         .order('name')
     ).pipe(

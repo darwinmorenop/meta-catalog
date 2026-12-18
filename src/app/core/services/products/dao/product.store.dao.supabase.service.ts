@@ -4,7 +4,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { ProductCompleteEntity } from 'src/app/shared/entity/view/product.complete.entity';
 import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 import { ProductStoreCompleteRpcEntity } from 'src/app/shared/entity/rcp/product/product.store.complete.rpc.entity';
 
 @Injectable({

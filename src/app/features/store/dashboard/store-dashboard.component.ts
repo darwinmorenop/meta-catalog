@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { ProductStore } from 'src/app/core/models/products/product.store.model';
 import { ProductStoreService } from 'src/app/core/services/products/product.store.service';
 
@@ -27,7 +27,7 @@ import { ProductStoreService } from 'src/app/core/services/products/product.stor
 })
 export class StoreDashboardComponent {
   private productStoreService = inject(ProductStoreService);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
   private snackBar = inject(MatSnackBar);
 
   currentUser = computed(() => this.userService.currentUser());

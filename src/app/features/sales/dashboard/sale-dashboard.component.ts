@@ -11,7 +11,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
 import { SaleService } from 'src/app/core/services/sales/sale.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { SalePaymentMethodLabels, SaleStatusLabels } from 'src/app/shared/entity/sale.entity';
@@ -41,7 +41,7 @@ export type SaleScopeType = 'Personal' | 'Grupal' | 'Todos';
 export class SaleDashboardComponent {
   private router = inject(Router);
   private saleService = inject(SaleService);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
 
   scopeControl = new FormControl<SaleScopeType>('Personal', { nonNullable: true });
   scope = toSignal(this.scopeControl.valueChanges, { initialValue: this.scopeControl.value });

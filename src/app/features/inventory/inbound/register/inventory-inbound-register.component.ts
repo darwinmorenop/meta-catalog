@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { InventoryInboundService } from 'src/app/core/services/inventory/inventory-inbound.service';
 import { InventoryInboundStatusEnum, InventoryInboundStatusLabels } from 'src/app/shared/entity/inventory.inbound.entity';
 import { InventoryInboundInsertRcpEntity } from 'src/app/shared/entity/rcp/inventory.inbound.rcp.entity';
@@ -47,7 +47,7 @@ import { StockEntryCreateEditWithoutProductDialogComponent, StockEntryCreateEdit
 })
 export class InventoryInboundRegisterComponent {
   private fb = inject(FormBuilder);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
   private inboundService = inject(InventoryInboundService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
@@ -65,9 +65,6 @@ export class InventoryInboundRegisterComponent {
 
   // List of added products
   productsList = signal<any[]>([]);
-
-  // Users for source/target selection
-  users = this.userService.users;
 
   tableConfig: TableConfig = {
     columns: [

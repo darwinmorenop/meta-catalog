@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { CategoryEntity } from 'src/app/shared/entity/category.entity';
 import { CategoryHierarchyEntity } from 'src/app/shared/entity/view/category.hierarchy.entity';
 import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -42,7 +42,7 @@ export class CategoryDaoSupabaseService {
    */
   getAll(): Observable<CategoryEntity[]> {
     return from(
-      this.supabaseService.fromCatalog('category')
+      this.supabaseService.getSupabaseClient().from('category')
         .select('*')
         .order('name')
     ).pipe(
@@ -56,7 +56,7 @@ export class CategoryDaoSupabaseService {
   create(category: Partial<CategoryEntity>): Observable<CategoryEntity | null> {
     const { id, ...dataToInsert } = category;
     return from(
-      this.supabaseService.fromCatalog('category')
+      this.supabaseService.getSupabaseClient().from('category')
         .insert([dataToInsert])
         .select()
         .single()
@@ -71,7 +71,7 @@ export class CategoryDaoSupabaseService {
   update(id: number, updates: Partial<CategoryEntity>): Observable<CategoryEntity | null> {
     const { id: _, ...dataToUpdate } = updates as any;
     return from(
-      this.supabaseService.fromCatalog('category')
+      this.supabaseService.getSupabaseClient().from('category')
         .update(dataToUpdate)
         .eq('id', id)
         .select()
@@ -87,7 +87,7 @@ export class CategoryDaoSupabaseService {
    */
   delete(id: number): Observable<any> {
     return from(
-      this.supabaseService.fromCatalog('category')
+      this.supabaseService.getSupabaseClient().from('category')
         .delete()
         .eq('id', id)
     ).pipe(map(res => res.data));

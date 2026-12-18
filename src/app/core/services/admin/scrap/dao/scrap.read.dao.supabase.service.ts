@@ -9,7 +9,7 @@ import { ProductScrapEntity, ProductWithSourcesEntity } from 'src/app/shared/ent
 import { ScrapEntity } from 'src/app/shared/entity/scrap.entity';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { ScrapSummaryEntry } from 'src/app/shared/entity/view/scrap.entry';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +25,7 @@ export class ScrapReadDaoSupabaseService {
 
   getProductsScrapById(scrapId: number): Observable<ProductScrapEntity[]> {
     const context = 'getProductsScrapById';
-    const promise = this.supabaseService.getSupabaseClient().schema('public').from('v_product_scrap_report')
+    const promise = this.supabaseService.getSupabaseClient().from('v_product_scrap_report')
       .select('*')
       .eq('source_scrap_id', scrapId)
       .order('product_name', { ascending: true });
@@ -49,7 +49,7 @@ export class ScrapReadDaoSupabaseService {
 
   getProductScrapDetail(scrapId: number, productId: number): Observable<ProductScrapEntity | null> {
     const context = 'getProductScrapDetail';
-    const promise = this.supabaseService.getSupabaseClient().schema('public').from('v_product_scrap_report')
+    const promise = this.supabaseService.getSupabaseClient().from('v_product_scrap_report')
       .select('*')
       .eq('source_scrap_id', scrapId)
       .eq('product_id', productId)
@@ -74,7 +74,7 @@ export class ScrapReadDaoSupabaseService {
 
   getAll(): Observable<ScrapEntity[]> {
     return from(
-      this.supabaseService.fromScrap('scrap')
+      this.supabaseService.getSupabaseClient().from('scrap')
         .select('*')
         .order('created_at', { ascending: false })
     ).pipe(
@@ -84,7 +84,7 @@ export class ScrapReadDaoSupabaseService {
 
   getById(id: number): Observable<ScrapEntity> {
     return from(
-      this.supabaseService.fromScrap('scrap')
+      this.supabaseService.getSupabaseClient().from('scrap')
         .select('*')
         .eq('id', id)
         .single()
@@ -95,7 +95,7 @@ export class ScrapReadDaoSupabaseService {
 
   getAllSummary(): Observable<ScrapSummaryEntry[]> {
     return from(
-      this.supabaseService.getSupabaseClient().schema('public').from('v_scrap_summary')
+      this.supabaseService.getSupabaseClient().from('v_scrap_summary')
         .select('*')
         .order('created_at', { ascending: false })
     ).pipe(
@@ -105,7 +105,7 @@ export class ScrapReadDaoSupabaseService {
 
   getSummaryById(id: number): Observable<ScrapSummaryEntry> {
     return from(
-      this.supabaseService.getSupabaseClient().schema('public').from('v_scrap_summary')
+      this.supabaseService.getSupabaseClient().from('v_scrap_summary')
         .select('*')
         .eq('scrap_id', id)
         .single()
@@ -117,7 +117,7 @@ export class ScrapReadDaoSupabaseService {
   getProductsWithSources(productId?: number): Observable<ProductWithSourcesEntity[]> {
     const context = 'getProductsWithSources';
 
-    let query = this.supabaseService.getSupabaseClient().schema('public').from('v_product_sources_aggregated')
+    let query = this.supabaseService.getSupabaseClient().from('v_product_sources_aggregated')
       .select('*');
 
     // Si quieres filtrar por un producto específico

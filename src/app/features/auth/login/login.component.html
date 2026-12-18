@@ -25,13 +25,13 @@
       @if (!isForgotPasswordMode()) {
         <div class="social-login">
           <button mat-stroked-button class="social-button google" (click)="signInWithOAuth('google')" [disabled]="isLoading()">
-            <img src="assets/images/google-icon.svg" alt="Google" class="social-icon">
+            <img src="assets/images/icons/google.svg" alt="Google" class="social-icon">
           </button>
           <button mat-stroked-button class="social-button facebook" (click)="signInWithOAuth('facebook')" [disabled]="isLoading()">
-            <img src="assets/images/facebook-icon.svg" alt="Facebook" class="social-icon">
+            <img src="assets/images/icons/facebook.svg" alt="Facebook" class="social-icon">
           </button>
           <button mat-stroked-button class="social-button apple" (click)="signInWithOAuth('apple')" [disabled]="isLoading()">
-            <img src="assets/images/apple-icon.svg" alt="Apple" class="social-icon">
+            <img src="assets/images/icons/apple.svg" alt="Apple" class="social-icon">
           </button>
         </div>
 
@@ -57,14 +57,14 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Correo electrónico</mat-label>
-          <input matInput type="email" formControlName="email">
+          <input matInput type="email" formControlName="email" autocomplete="email">
           <mat-icon matSuffix>email</mat-icon>
         </mat-form-field>
 
         @if (!isForgotPasswordMode()) {
           <mat-form-field appearance="outline" class="password-field">
             <mat-label>Contraseña</mat-label>
-            <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password">
+            <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" [attr.autocomplete]="isLoginMode() ? 'current-password' : 'new-password'">
             <button mat-icon-button matSuffix (click)="hidePassword.set(!hidePassword())" type="button">
               <mat-icon>{{hidePassword() ? 'visibility_off' : 'visibility'}}</mat-icon>
             </button>

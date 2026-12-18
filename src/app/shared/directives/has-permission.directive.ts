@@ -1,6 +1,6 @@
 import { Directive, Input, TemplateRef, ViewContainerRef, inject, effect } from '@angular/core';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { PermissionService } from 'src/app/core/services/permission.service';
-import { UserService } from 'src/app/core/services/users/user.service';
 import { Action, Resource, ProfileSlug } from 'src/app/shared/entity/user.profile.entity';
 
 @Directive({
@@ -10,15 +10,15 @@ import { Action, Resource, ProfileSlug } from 'src/app/shared/entity/user.profil
 export class HasPermissionDirective {
   private templateRef = inject(TemplateRef<any>);
   private viewContainer = inject(ViewContainerRef);
-  private userService = inject(UserService);
+  private authUserService = inject(AuthUserService);
   private permissionService = inject(PermissionService);
   private conditions: Array<[Resource, Action] | ProfileSlug> = [];
 
   constructor() {
     effect(() => {
       // Re-evaluate when the user profile changes or when userService is initialized
-      const profile = this.permissionService.currentUserProfile();
-      const isInit = this.userService.isInitialized();
+      const profile = this.authUserService.currentUserData();
+      const isInit = this.authUserService.isInitialized();
       
       this.updateView();
     });
@@ -46,8 +46,8 @@ export class HasPermissionDirective {
   }
 
   private updateView() {
-    const profile = this.permissionService.currentUserProfile();
-    const isInitialized = this.userService.isInitialized();
+    const profile = this.authUserService.currentUserData();
+    const isInitialized = this.authUserService.isInitialized();
 
     // Si no está inicializado, limpiamos y salimos
     if (!isInitialized) {

@@ -5,24 +5,37 @@ import { UserEntity } from 'src/app/shared/entity/user.entity';
 import { UserNetworkDetail, UserSponsorEntity } from 'src/app/shared/entity/rcp/user.rcp.entity';
 import { UserRankEnum } from 'src/app/core/models/users/user.model';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 import { UserUtilsService } from 'src/app/core/services/admin/users/main/utils/user.utils.service';
+import { TraceId } from 'src/app/shared/models/trace-id';
+import { LoginRcpEntity } from 'src/app/shared/entity/rcp/login.rcp.entity';
 
 @Injectable({
   providedIn: 'root'
 })
-export class UserDaoSupabaseService {
+export class UserReadDaoSupabaseService {
   private supabaseService = inject(SupabaseService);
   private userUtilsService = inject(UserUtilsService);
   private loggerService: LoggerService = inject(LoggerService);
-  private readonly CLASS_NAME = UserDaoSupabaseService.name;
+  private readonly CLASS_NAME = UserReadDaoSupabaseService.name;
 
   constructor() {
   }
 
+  appLogin(authId: string): Observable<LoginRcpEntity | null> {
+    return from(this.supabaseService.getSupabaseClient()
+      .rpc('app_login', { p_auth_id: authId })).pipe(
+        map(res => res.data && res.data.length > 0 ? res.data[0] : null),
+        catchError(err => {
+          this.loggerService.error('Error in appLogin: ' + err.message, this.CLASS_NAME);
+          return of(null);
+        })
+      );
+  }
+
   getAll(): Observable<UserEntity[]> {
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .select('*')
         .order('first_name')
     ).pipe(
@@ -32,7 +45,7 @@ export class UserDaoSupabaseService {
 
   getById(userId: string): Observable<UserEntity | null> {
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .select('*')
         .eq('id', userId)
         .single()
@@ -50,13 +63,13 @@ export class UserDaoSupabaseService {
     );
   }
 
-  getUserDetailWithNetwork(userId: string): Observable<UserNetworkDetail[]> {
+  getUserDetailWithNetwork(userId: string, traceId?: TraceId): Observable<UserNetworkDetail[]> {
     const context = 'getUserDetailWithNetwork';
-    this.loggerService.debug(`Recovering data for user ${userId}`, this.CLASS_NAME, context);
+    this.loggerService.debug(`Recovering data for user ${userId}`, this.CLASS_NAME, context, traceId?.traceId ?? '');
     return from(
       this.supabaseService.getSupabaseClient().rpc('get_user_network_details', { p_user_id: userId })
     ).pipe(
-      tap(res => this.loggerService.debug(`Recovered data for user ${userId} with data ${JSON.stringify(res.data)}`, this.CLASS_NAME, context)),
+      tap(res => this.loggerService.debug(`Recovered data for user ${userId} with data ${JSON.stringify(res.data)}`, this.CLASS_NAME, context, traceId?.traceId ?? '')),
       map(res => (res.data || []).map((item: any) => this.userUtilsService.mapToDetailedEntity(item)))
     );
   }
@@ -67,11 +80,11 @@ export class UserDaoSupabaseService {
     const filters = [];
     if (phone) filters.push(`phone.eq.${phone}`);
     if (email) filters.push(`email.eq.${email}`);
-    
+
     if (filters.length === 0) return of(null);
 
     return from(
-      this.supabaseService.fromUsers('user')
+      this.supabaseService.getSupabaseClient().from('user')
         .select('id,first_name,last_name')
         .or(filters.join(','))
         .limit(1)

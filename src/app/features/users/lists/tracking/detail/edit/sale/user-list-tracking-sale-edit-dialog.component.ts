@@ -32,7 +32,6 @@ export class UserListTrackingSaleEditDialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
     public dialogRef: MatDialogRef<UserListTrackingSaleEditDialogComponent>
   ) {
-    console.log(data);
     this.isEdit = !!data.item_id || !!data.id;
     this.form = this.fb.group({
       tracking_type: [ListItemTrackingTypeEnum.sale],

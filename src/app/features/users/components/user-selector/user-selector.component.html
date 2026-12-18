@@ -8,7 +8,7 @@
   <mat-list-option *ngFor="let user of filteredUsers()" [value]="user" [selected]="initialSelectedId === user.id">
     <div class="user-option">
       <div class="avatar-container">
-        <img [src]="user.image || 'assets/images/default-avatar.png'" [alt]="user.firstName">
+        <img [src]="user.image || 'assets/images/default-avatar.svg'" [alt]="user.firstName">
       </div>
       <div class="user-details">
         <strong>{{ user.firstName }} {{ user.lastName }}</strong>

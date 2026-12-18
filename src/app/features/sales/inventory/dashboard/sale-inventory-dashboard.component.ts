@@ -13,12 +13,12 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { UserSimpleSelectorDialogComponent, UserSimpleSelectorData } from 'src/app/features/users/dialog/simple-selector/user-simple-selector-dialog.component';
 
 import { SaleService } from 'src/app/core/services/sales/sale.service';
-import { UserService } from 'src/app/core/services/users/user.service';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { UserNetworkDetail } from 'src/app/shared/entity/rcp/user.rcp.entity';
 import { ProductSalesStats } from 'src/app/shared/entity/rcp/sale.rcp.entity';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 
 export type SaleScopeType = 'Personal' | 'Grupal' | 'Todos';
 
@@ -43,7 +43,7 @@ export type SaleScopeType = 'Personal' | 'Grupal' | 'Todos';
 })
 export class SaleInventoryDashboardComponent {
   private readonly saleService = inject(SaleService);
-  private readonly userService = inject(UserService);
+  private readonly authUserService = inject(AuthUserService);
   private readonly loggerService = inject(LoggerService);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
@@ -54,8 +54,8 @@ export class SaleInventoryDashboardComponent {
 
   filteredUserIds = computed(() => {
     const scope = this.scope();
-    const currentUser = this.userService.currentUser();
-    const network = this.userService.currentUserNetwork() || [];
+    const currentUser = this.authUserService.currentUser();
+    const network = this.authUserService.currentUserNetwork() || [];
 
     if (!currentUser) return [];
 

@@ -3,7 +3,7 @@ import { from, Observable } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
 import { ProductMovementReport } from 'src/app/shared/entity/rcp/inventory.movement.rcp.entity';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'

@@ -12,13 +12,13 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
-import { UserAgendaService } from 'src/app/core/services/users/user.agenda.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { UserAgendaService } from 'src/app/core/services/agenda/user.agenda.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { UserAgendaDashboardEntity } from 'src/app/shared/entity/view/user.agenda.dashboard.entity';
 import { UserNetworkDetail } from 'src/app/shared/entity/rcp/user.rcp.entity';
 import { UserAgendaDialogComponent } from '../dialog/user-agenda-dialog.component';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 
 export type AgendaScopeType = 'Personal' | 'Grupal' | 'Todos';
 
@@ -45,7 +45,7 @@ export type AgendaScopeType = 'Personal' | 'Grupal' | 'Todos';
 export class UserAgendaDashboardComponent {
   private router = inject(Router);
   private agendaService = inject(UserAgendaService);
-  private userService = inject(UserService);
+  private authUserService = inject(AuthUserService);
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
@@ -54,8 +54,8 @@ export class UserAgendaDashboardComponent {
 
   filteredUserIds = computed(() => {
     const scope = this.scope();
-    const currentUser = this.userService.currentUser();
-    const network = this.userService.currentUserNetwork() || [];
+    const currentUser = this.authUserService.currentUser();
+    const network = this.authUserService.currentUserNetwork() || [];
 
     if (!currentUser) return [];
 
@@ -131,7 +131,6 @@ export class UserAgendaDashboardComponent {
   }
 
   onDeleteContact(item: UserAgendaDashboardEntity) {
-    console.log(item);
     if (confirm(`¿Estás seguro de desvincular a ${item.first_name} de tu agenda?`)) {
       this.agendaService.unlink(item.owner_id, item.contact_id).subscribe({
         next: () => {

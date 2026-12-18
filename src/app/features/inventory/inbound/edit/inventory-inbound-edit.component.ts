@@ -20,7 +20,7 @@ import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { InventoryInboundStatusEnum, InventoryInboundEntity, InventoryInboundStatusLabels } from 'src/app/shared/entity/inventory.inbound.entity';
 import { UserSimpleSelectorDialogComponent, UserSimpleSelectorData } from 'src/app/features/users/dialog/simple-selector/user-simple-selector-dialog.component';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { ProductInventoryStockEntryService } from 'src/app/core/services/products/product-inventory-stock-entry.service';
 import { StockEntryEditDialogComponent, StockEntryEditDialogData } from 'src/app/features/products/inventory/stock-entry/dialog/edit-dialog/stock-entry-edit-dialog.component';
 import { ProductInventoryStockEntryEntity } from 'src/app/shared/entity/product.inventory.stock-entry.entity';
@@ -56,7 +56,7 @@ export class InventoryInboundEditComponent {
   private inboundService = inject(InventoryInboundService);
   private stockService = inject(ProductInventoryStockEntryService);
   private snackBar = inject(MatSnackBar);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
   private dateUtils = inject(DateUtilsService);
 
   id = signal<number | null>(null);

@@ -1,7 +1,7 @@
 <h2 mat-dialog-title>Seleccionar Usuario Activo</h2>
 <mat-dialog-content>
   <app-user-selector 
-    [users]="userService.users()" 
+    [users]="adminService.users()" 
     [initialSelectedId]="userService.currentUser()?.id"
     (onSelected)="onUserSelected($event)">
   </app-user-selector>

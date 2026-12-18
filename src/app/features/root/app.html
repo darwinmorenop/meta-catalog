@@ -60,14 +60,14 @@
         }
       </div>
 
-      @if (userService.currentUser(); as user) {
+      @if (authUserService.currentUserData(); as userData) {
       <div class="user-active-control">
         <button mat-flat-button class="active-user-btn" [matMenuTriggerFor]="userMenu" matTooltip="Mi Perfil">
           <div class="user-btn-content">
             <div class="avatar-header">
-              <img [src]="user.image || 'assets/images/default-avatar.png'" [alt]="user.firstName">
+              <img [src]="userData.user_image || 'assets/images/default-avatar.svg'" [alt]="userData.user_full_name">
             </div>
-            <span class="username">{{ user.firstName }}</span>
+            <span class="username">{{ userData.user_full_name }}</span>
           </div>
         </button>
 
@@ -77,7 +77,7 @@
             <span>Cuenta</span>
           </button>
           
-          @if (userService.originalProfileSlug() === ProfileSlug.admin) {
+          @if (authUserAdminService.originalProfileSlug() === ProfileSlug.admin) {
             <mat-divider></mat-divider>
             <button mat-menu-item [matMenuTriggerFor]="profileSimMenu">
               <mat-icon>terminal</mat-icon>
@@ -87,10 +87,10 @@
         </mat-menu>
 
         <mat-menu #profileSimMenu="matMenu">
-          @for (profile of userService.availableProfiles(); track profile.id) {
-            <button mat-menu-item (click)="userService.simulateProfileSlug(profile.slug)">
-              <mat-icon [color]="userService.currentUserProfile()?.id === profile.id ? 'primary' : 'disabled'">
-                {{ userService.currentUserProfile()?.id === profile.id ? 'radio_button_checked' : 'radio_button_unchecked' }}
+          @for (profile of authUserAdminService.availableProfiles(); track profile.id) {
+            <button mat-menu-item (click)="authUserAdminService.simulateProfileSlug(profile.slug)">
+              <mat-icon [color]="authUserService.currentUserData()?.profile_slug === profile.slug ? 'primary' : 'disabled'">
+                {{ authUserService.currentUserData()?.profile_slug === profile.slug ? 'radio_button_checked' : 'radio_button_unchecked' }}
               </mat-icon>
               <span>{{ profile.name }}</span>
             </button>

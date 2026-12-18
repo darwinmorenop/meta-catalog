@@ -6,10 +6,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { ThemeService } from 'src/app/core/services/theme/theme.service';
 import { Router } from '@angular/router';
-import { SupabaseAuthService } from 'src/app/core/services/admin/supabase/supabase.auth.service';
+import { SupabaseAuthService } from 'src/app/core/services/supabase/supabase.auth.service';
 
 @Component({
   selector: 'app-account',
@@ -27,7 +27,7 @@ import { SupabaseAuthService } from 'src/app/core/services/admin/supabase/supaba
   styleUrls: ['./account.component.scss']
 })
 export class AccountComponent {
-  userService = inject(UserService);
+  userService = inject(AuthUserService);
   themeService = inject(ThemeService);
   authService = inject(SupabaseAuthService);
   router = inject(Router);

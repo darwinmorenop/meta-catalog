@@ -3,7 +3,7 @@ import { from, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CampaignEntity } from 'src/app/shared/entity/view/campaign.entity';
 import { DateUtilsService } from 'src/app/core/services/utils/date-utils.service';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 
 @Injectable({
   providedIn: 'root'
@@ -43,7 +43,7 @@ export class CampaignDaoSupabaseService {
    */
   getAll(): Observable<CampaignEntity[]> {
     return from(
-      this.supabaseService.fromCatalog('campaign')
+      this.supabaseService.getSupabaseClient().from('campaign')
         .select('*')
         .order('name')
     ).pipe(
@@ -57,7 +57,7 @@ export class CampaignDaoSupabaseService {
   create(campaign: Partial<CampaignEntity>): Observable<CampaignEntity | null> {
     const { id, ...dataToInsert } = campaign;
     return from(
-      this.supabaseService.fromCatalog('campaign')
+      this.supabaseService.getSupabaseClient().from('campaign')
         .insert([dataToInsert])
         .select()
         .single()
@@ -72,7 +72,7 @@ export class CampaignDaoSupabaseService {
   update(id: number, updates: Partial<CampaignEntity>): Observable<CampaignEntity | null> {
     const { id: _, ...dataToUpdate } = updates as any;
     return from(
-      this.supabaseService.fromCatalog('campaign')
+      this.supabaseService.getSupabaseClient().from('campaign')
         .update(dataToUpdate)
         .eq('id', id)
         .select()
@@ -87,7 +87,7 @@ export class CampaignDaoSupabaseService {
    */
   delete(id: number): Observable<any> {
     return from(
-      this.supabaseService.fromCatalog('campaign')
+      this.supabaseService.getSupabaseClient().from('campaign')
         .delete()
         .eq('id', id)
     ).pipe(map(res => res.data));

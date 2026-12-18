@@ -12,8 +12,8 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 
-import { UserListService } from 'src/app/core/services/users/user.list.service';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { UserListService } from 'src/app/core/services/list/user.list.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
 import { ListEntity } from 'src/app/shared/entity/list.entity';
@@ -45,7 +45,7 @@ export type ListScopeType = 'Personal' | 'Grupal' | 'Todos';
 export class UserListFavoritesComponent {
     private router = inject(Router);
     private listService = inject(UserListService);
-    private userService = inject(UserService);
+    private userService = inject(AuthUserService);
     private snackBar = inject(MatSnackBar);
 
     scopeControl = new FormControl<ListScopeType>('Personal', { nonNullable: true });

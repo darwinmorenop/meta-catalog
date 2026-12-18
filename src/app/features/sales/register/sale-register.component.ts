@@ -15,7 +15,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 
 import { SmartTableComponent } from 'src/app/shared/components/smart-table/smart-table.component';
 import { TableConfig } from 'src/app/shared/models/table-config';
-import { UserService } from 'src/app/core/services/users/user.service';
+import { AuthUserService } from 'src/app/core/services/auth/user/auth.user.service';
 import { SaleService } from 'src/app/core/services/sales/sale.service';
 import { SaleInsertRcpEntity } from 'src/app/shared/entity/rcp/sale.rcp.entity';
 import { LoggerService } from 'src/app/core/services/logger/logger.service';
@@ -48,7 +48,7 @@ import { SaleDetailedEntity } from 'src/app/shared/entity/view/sale.dashboard.en
 })
 export class SaleRegisterComponent implements OnInit {
   private fb = inject(FormBuilder);
-  private userService = inject(UserService);
+  private userService = inject(AuthUserService);
   private saleService = inject(SaleService);
   private dialog = inject(MatDialog);
   private router = inject(Router);

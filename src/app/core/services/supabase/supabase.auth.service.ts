@@ -1,5 +1,5 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
-import { SupabaseService } from 'src/app/core/services/admin/supabase/supabase.service';
+import { SupabaseService } from 'src/app/core/services/supabase/supabase.service';
 import { Router } from '@angular/router';
 import { from, Observable, of } from 'rxjs';
 import { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
@@ -9,7 +9,7 @@ import { LoggerService } from 'src/app/core/services/logger/logger.service';
     providedIn: 'root'
 })
 export class SupabaseAuthService {
-    private supabase = inject(SupabaseService).getSupabaseClient();
+    private supabaseAuth = inject(SupabaseService).getSupabaseClient().auth;
     private logger = inject(LoggerService);
     private readonly CLASS_NAME = SupabaseAuthService.name;
 
@@ -19,15 +19,15 @@ export class SupabaseAuthService {
     signIn(email: string): Observable<any> {
         // Magic link is often preferred, but user might want password. 
         // Usually a "Magic Link" is standard for premium Supabase setups.
-        return from(this.supabase.auth.signInWithOtp({ email }));
+        return from(this.supabaseAuth.signInWithOtp({ email }));
     }
 
     signInWithPassword(email: string, password: string): Observable<any> {
-        return from(this.supabase.auth.signInWithPassword({ email, password }));
+        return from(this.supabaseAuth.signInWithPassword({ email, password }));
     }
 
     signUp(email: string, password: string, data: any): Observable<any> {
-        return from(this.supabase.auth.signUp({
+        return from(this.supabaseAuth.signUp({
             email,
             password,
             options: {
@@ -37,7 +37,7 @@ export class SupabaseAuthService {
     }
 
     signInWithOAuth(provider: 'google' | 'facebook' | 'apple'): Observable<any> {
-        return from(this.supabase.auth.signInWithOAuth({
+        return from(this.supabaseAuth.signInWithOAuth({
             provider: provider,
             options: {
                 redirectTo: window.location.origin
@@ -46,29 +46,29 @@ export class SupabaseAuthService {
     }
 
     resetPassword(email: string): Observable<any> {
-        return from(this.supabase.auth.resetPasswordForEmail(email, {
+        return from(this.supabaseAuth.resetPasswordForEmail(email, {
             redirectTo: `${window.location.origin}/reset-password`,
         }));
     }
 
     updatePassword(password: string): Observable<any> {
-        return from(this.supabase.auth.updateUser({ password }));
+        return from(this.supabaseAuth.updateUser({ password }));
     }
 
     signOut(): Observable<any> {
-        return from(this.supabase.auth.signOut());
+        return from(this.supabaseAuth.signOut());
     }
 
     getSession(): Observable<any> {
-        return from(this.supabase.auth.getSession());
+        return from(this.supabaseAuth.getSession());
     }
 
     onAuthStateChange(callback: (event: AuthChangeEvent, session: Session | null) => void): Observable<any> {
-        const { data: subscription } = this.supabase.auth.onAuthStateChange(callback);
+        const { data: subscription } = this.supabaseAuth.onAuthStateChange(callback);
         return of(subscription);
     }
 
     getCurrentUser(): Observable<any> {
-        return from(this.supabase.auth.getUser());
+        return from(this.supabaseAuth.getUser());
     }
 }
