@@ -33,3 +33,12 @@ Panel de seguimiento del escaneo funcional exhaustivo del proyecto **Meta-Catalo
 ### Fase 5: Material de reunión y puesta en común
 - [x] [05 — Minuta previa de reunión comparativa](./docs/05-minuta-reunion-comparativa.md)
 - [x] [06 — Presentación interactiva de Mini-Apps (HTML)](./docs/06-presentacion-reunion.html)
+
+### Fase 6: Auditoría forense de Base de Datos (Antes vs. Después)
+- [x] [Índice y resumen ejecutivo de evolución de BD](./docs/database/README.md)
+- [x] [01 — Cronología de commits y entornos Supabase](./docs/database/01-cronologia-commits-y-entornos.md)
+- [x] [02 — Esquema ANTES (Funcional en Docker local)](./docs/database/02-esquema-antes-funcional.md)
+- [x] [03 — Esquema DESPUÉS y matriz comparativa](./docs/database/03-esquema-despues-y-comparativa.md)
+- [x] [04 — Diagnóstico técnico de rupturas y recuperación](./docs/database/04-diagnostico-de-rupturas.md)
+- [x] [05 — Auditoría profunda de SQL, seguridad, índices y datos semilla](./docs/database/05-auditoria-profunda-sql-seguridad-y-datos.md)
+- [x] [06 — Auditoría del repo: lógica oculta en UI, desajustes TS ↔ SQL y código legado](./docs/database/06-auditoria-repo-logica-oculta-y-desajustes.md)
